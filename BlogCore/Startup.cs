@@ -33,6 +33,8 @@ namespace BlogCore
                     Configuration.GetConnectionString("DefaultConnection")));
             services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
+            //al agregar el paquete microsoft.aspnetcore.mvc.razor.runtimecompilation se debe agregar esta
+            //linea para que funcione la actualización de las paginas Razor
             services.AddControllersWithViews().AddRazorRuntimeCompilation();
             services.AddRazorPages();
         }

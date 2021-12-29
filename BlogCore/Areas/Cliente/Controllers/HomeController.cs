@@ -9,7 +9,7 @@ using BlogCore.Models;
 
 namespace BlogCore.Controllers
 {
-    [Area("Cliente")]
+    [Area("Cliente")]//se pone para que encuentre la ruta del area correspondiente por que se estructuro el proyecto
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
