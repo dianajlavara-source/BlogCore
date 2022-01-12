@@ -13,6 +13,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using BlogCore.AccesoDatos.Data;
+using BlogCore.AccesoDatos.Data.Repository;
 
 namespace BlogCore
 {
@@ -33,6 +34,9 @@ namespace BlogCore
                     Configuration.GetConnectionString("DefaultConnection")));
             services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
+
+            //agregamos para que podamos ver los las vistas que usan el contenedor de trabajo
+            services.AddScoped<IContenedorTrabajo, ContenedorTrabajo>();
             //al agregar el paquete microsoft.aspnetcore.mvc.razor.runtimecompilation se debe agregar esta
             //linea para que funcione la actualización de las paginas Razor
             services.AddControllersWithViews().AddRazorRuntimeCompilation();
