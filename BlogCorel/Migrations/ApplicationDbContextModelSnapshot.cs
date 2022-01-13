@@ -30,9 +30,8 @@ namespace BlogCore.AccesoDatos.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Orden")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Orden")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

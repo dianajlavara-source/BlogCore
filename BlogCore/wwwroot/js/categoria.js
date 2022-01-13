@@ -9,7 +9,7 @@ function cargarDataTable() {
         "ajax": {
             "url": "/Admin/Categoria/GetAll",
             "type": "GET",
-            "dataType":"json"
+            "datatype":"json"
         },
         "columns": [
             { "data": "id", "width": "5%" },
@@ -19,7 +19,7 @@ function cargarDataTable() {
                 "data": "id",
                 "render": function (data) {
                     return `<div class="text-center">
-<a href='/Admin/Categoria/Edit/${date}' class='btn btn-success text-white' style='cursor:pointer;width:100px;'>
+                        <a href='/Admin/Categoria/Edit/${data}' class='btn btn-success text-white' style='cursor:pointer;width:100px;'>
 <i class='fas fa-edit'></i>Editar
 </a>
 &nbsp;
