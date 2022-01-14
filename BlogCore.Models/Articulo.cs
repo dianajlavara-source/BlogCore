@@ -14,8 +14,10 @@ namespace BlogCore.Models
         [Required(ErrorMessage ="El nombre es obligatorio")]
         [Display (Name = "Nombre del artículo")]
         public string Nombre { get; set; }
+        [Required(ErrorMessage = "La descripción es obligatoria")]
+        [Display(Name = "Descripción del artículo")]
+        public string Descripcion { get; set; }
 
-        
         [Display(Name = "Fecha de creación")]
         public string FechaCreación { get; set; }
 
