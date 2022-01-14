@@ -29,6 +29,10 @@ namespace BlogCore.AccesoDatos.Migrations
                     b.Property<int>("CategoriaId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("FechaCreación")
                         .HasColumnType("nvarchar(max)");
 
