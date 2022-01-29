@@ -1,0 +1,97 @@
+﻿@model BlogCore.Models.ViewModels.ArticuloVM
+@{
+    ViewData["Title"] = "Editar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+<br />
+<h3 class="text-center">Editar artículo</h3>
+@* enctype sirve para cargar un archivo, en este caso una imagen *@
+<form method="post" asp-action="Edit" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Articulo.Id" />
+    <div class="row px-2 mx-2 border">
+        <div asp-validation-summary="ModelOnly" class="text-danger">  </div>
+        <div class="col-10 offset-1 mt-4">
+
+            <div class="form-group row">
+
+                <div class="col-4">
+                    <label asp-for="Articulo.Nombre"></label>
+                </div>
+                <div class="col-8">
+                    <input asp-for="Articulo.Nombre" class="form-control" />
+                    <span asp-validation-for="Articulo.Nombre" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+
+                <div class="col-4">
+                    <label asp-for="Articulo.Descripcion"></label>
+                </div>
+                <div class="col-8">
+                    <textarea asp-for="Articulo.Descripcion" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Articulo.Descripcion" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+
+                <div class="col-4">
+                    <label asp-for="Articulo.CategoriaId"></label>
+                </div>
+                <div class="col-8">
+                    @* Llenado de un dropdown con una lista *@
+                    @Html.DropDownListFor(m => m.Articulo.CategoriaId, Model.ListaCategorias,
+                   "-Por favor seleccione una categoría-", new { @class = "form-control" })
+
+                </div>
+            </div>
+            <div class="form-group row">
+
+                <div class="col-4">
+                    <label asp-for="Articulo.UrlImagen"></label>
+                </div>
+
+                <div class="col-8">
+                <div class="row">
+                    <div class="col-10">
+                    <input type="file" name="archivos" id="subidaArchivo" class="form-control" />
+
+                    </div>
+
+            <div class="col-2 pt-3">
+                <img src="@Model.Articulo.UrlImagen"  width="100%" />
+            </div>
+                </div>
+                </div>
+            </div>
+            <div class=" form-group row">
+                <div class="col-8 offset-4">
+                    <div class="row">
+                        <div class="col">
+                            <button type="submit" class="btn btn-primary form-control" asp-route-id="@Model.Articulo.Id">Actualizar</button>
+
+                        </div>
+                        <div class="col">
+                            <a asp-action="Index" class="btn btn-success form-control">Volver a lista</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</form>
+@section Scripts{
+
+    <script src="~/js/tinymce/js/tinymce/tinymce.min.js"></script>
+    <script>
+        tinymce.init({
+            selector: 'textarea',
+            plugins: 'lists',
+            menubar: 'file edit format'
+        })
+    </script>
+}
+
+
