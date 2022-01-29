@@ -164,25 +164,11 @@ namespace BlogCore.Areas.Admin.Controllers
         #region Llamadas a la API
 
         [HttpGet]
-        public IActionResult GetAll()
-        {
-            //Articulo esta relacionado con Categoria por eso pasamos las properties Categoria
-            return Json(new { data = _contenedorTrabajo.Articulo.GetAll(includeProperties: "Categoria") });
-        }
+        public IActionResult GetAll() =>
+            //Articulo esta relacionado con Categoría por eso pasamos las properties Categoría
+            Json(new { data = _contenedorTrabajo.Articulo.GetAll(includeProperties: "Categoria") });
 
-        //[HttpDelete]
-        //public IActionResult Delete(int id)
-        //{
-        //    var objFromDb = _contenedorTrabajo.Categoria.Get(id);
-        //    if (objFromDb == null)
-        //    {
-        //        return Json(new { success = false, message = "Error borrando categoría" });
-        //    }
 
-        //    _contenedorTrabajo.Categoria.Remove(objFromDb);
-        //    _contenedorTrabajo.Save();
-        //    return Json(new { success = true, message = "Categoría borrada" });
-        //}
         #endregion
     }
 }
