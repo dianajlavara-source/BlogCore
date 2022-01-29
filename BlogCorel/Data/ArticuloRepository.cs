@@ -25,7 +25,7 @@ namespace BlogCore.AccesoDatos.Data
             objDesdeDb.UrlImagen = articulo.UrlImagen;
             objDesdeDb.CategoriaId = articulo.CategoriaId;
 
-            //_db.SaveChanges();
+            
         }
     }
 }
