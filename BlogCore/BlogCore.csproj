@@ -28,6 +28,7 @@
   <ItemGroup>
     <Folder Include="bin\Release\netcoreapp3.1\" />
     <Folder Include="wwwroot\imagenes\articulos\" />
+    <Folder Include="wwwroot\imagenes\sliders\" />
   </ItemGroup>
 
   <ItemGroup>
