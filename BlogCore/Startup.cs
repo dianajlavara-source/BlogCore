@@ -14,6 +14,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using BlogCore.AccesoDatos.Data;
 using BlogCore.AccesoDatos.Data.Repository;
+using BlogCore.Utilidades;
+using Microsoft.AspNetCore.Identity.UI.Services;
 
 namespace BlogCore
 {
@@ -32,8 +34,9 @@ namespace BlogCore
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(
                     Configuration.GetConnectionString("DefaultConnection")));
-            services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-                .AddEntityFrameworkStores<ApplicationDbContext>();
+            services.AddIdentity<IdentityUser, IdentityRole>(options => options.SignIn.RequireConfirmedAccount = true)
+                .AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
+            services.AddSingleton<IEmailSender, EmailSender>();
 
             //agregamos para que podamos ver los las vistas que usan el contenedor de trabajo
             services.AddScoped<IContenedorTrabajo, ContenedorTrabajo>();
