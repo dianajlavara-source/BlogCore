@@ -116,10 +116,9 @@ namespace BlogCore.Areas.Identity.Pages.Account
                     }
                     else
                     {
-                        if (rol == Constant.Usuario)
-                        {
+                        
                             await _userManager.AddToRoleAsync(user, Constant.Usuario);
-                        }
+                        
                     }
                     _logger.LogInformation("Usuario creado con éxito.");
 

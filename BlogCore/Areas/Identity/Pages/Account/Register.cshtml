@@ -53,12 +53,16 @@
                 <input asp-for="Input.ConfirmPassword" class="form-control" />
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>
+            @if (User.IsInRole(Constant.Admin))
+            {
+
             <div class="form-group row">
                 <div class="col-5">
                     <input type="radio" name="radUsuarioRole" value="@Constant.Admin" />@Constant.Admin
                     <input type="radio" name="radUsuarioRole" value="@Constant.Usuario" />@Constant.Usuario
                 </div>
             </div>
+            }
             <button type="submit" class="btn btn-primary">Register</button>
         </form>
     </div>
