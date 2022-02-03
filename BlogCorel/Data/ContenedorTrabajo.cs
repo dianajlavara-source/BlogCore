@@ -13,6 +13,8 @@ namespace BlogCore.AccesoDatos.Data
         public IArticuloRepository Articulo { get; private set; }
         public ISliderRepository Slider { get; private set; }
 
+        public IUsuarioRepository Usuario { get; private set; }
+
         //en el constructor se ligan las interfaces de repositorios con las interfaces equivalentes
         public ContenedorTrabajo(ApplicationDbContext db)
         {
@@ -20,6 +22,7 @@ namespace BlogCore.AccesoDatos.Data
             Categoria = new CategoriaRepository(_db);
             Articulo = new ArticuloRepository(_db);
             Slider = new SliderRepository(_db);
+            Usuario = new UsuarioRepository(_db);
         }
 
         public void Dispose()
