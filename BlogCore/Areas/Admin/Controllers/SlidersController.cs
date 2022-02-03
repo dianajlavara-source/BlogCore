@@ -1,6 +1,7 @@
 ﻿using BlogCore.AccesoDatos.Data.Repository;
 using BlogCore.Models;
 using BlogCore.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -12,6 +13,7 @@ using System.Threading.Tasks;
 
 namespace BlogCore.Areas.Admin.Controllers
 {
+    [Authorize]//Agrega la autorización para que solo los que son del Area lo puedan ver
     [Area("Admin")]// para autorización 
     public class SlidersController : Controller
     {

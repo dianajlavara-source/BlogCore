@@ -1,4 +1,5 @@
 ﻿using BlogCore.AccesoDatos.Data.Repository;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -8,6 +9,7 @@ using System.Threading.Tasks;
 
 namespace BlogCore.Areas.Admin.Controllers
 {
+    [Authorize]//Agrega la autorización para que solo los que son del Area lo puedan ver
     [Area("Admin")]
     public class UsuariosController : Controller
     {
