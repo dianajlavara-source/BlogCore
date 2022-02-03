@@ -17,6 +17,7 @@ using BlogCore.AccesoDatos.Data.Repository;
 using BlogCore.Utilidades;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using BlogCore.Models;
+using BlogCore.AccesoDatos.Data.Inicializador;
 
 namespace BlogCore
 {
@@ -35,13 +36,17 @@ namespace BlogCore
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(
                     Configuration.GetConnectionString("DefaultConnection")));
-            services.AddIdentity<AplicationUser, IdentityRole>(options => options.SignIn.RequireConfirmedAccount = true)
+            services.AddIdentity<ApplicationUser, IdentityRole>(options => options.SignIn.RequireConfirmedAccount = true)
                 .AddRoleManager<RoleManager<IdentityRole>>()
                 .AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
             services.AddSingleton<IEmailSender, EmailSender>();
 
             //agregamos para que podamos ver los las vistas que usan el contenedor de trabajo
             services.AddScoped<IContenedorTrabajo, ContenedorTrabajo>();
+
+            //Servicio para generar las migraciones si es la primera vez que corre
+            services.AddScoped<IInicializadorDB, InicializadorDB>();
+
             //al agregar el paquete microsoft.aspnetcore.mvc.razor.runtimecompilation se debe agregar esta
             //linea para que funcione la actualización de las paginas Razor
             services.AddControllersWithViews().AddRazorRuntimeCompilation();
@@ -49,7 +54,7 @@ namespace BlogCore
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IInicializadorDB inicializadorDB)
         {
             if (env.IsDevelopment())
             {
@@ -66,7 +71,8 @@ namespace BlogCore
             app.UseStaticFiles();
 
             app.UseRouting();
-
+            //llamando a inicializar
+            inicializadorDB.Inicializar();
             app.UseAuthentication();
             app.UseAuthorization();
 
