@@ -8,7 +8,7 @@ using System.Text;
 
 namespace BlogCore.AccesoDatos.Data
 {
-    public class UsuarioRepository : Repository<AplicationUser>, IUsuarioRepository
+    public class UsuarioRepository : Repository<ApplicationUser>, IUsuarioRepository
     {
         private readonly ApplicationDbContext _db;
 

@@ -9,7 +9,7 @@ namespace BlogCore.AccesoDatos.Data.Repository
     /// <summary>
     /// Recordar que hereda de ITepository con la clase Categoria
     /// </summary>
-    public interface IUsuarioRepository: IRepository<AplicationUser>
+    public interface IUsuarioRepository: IRepository<ApplicationUser>
     {
         void BloquearUsuario(string IdUsuario);
         void DesbloquerUsuario(string IdUsuario);
